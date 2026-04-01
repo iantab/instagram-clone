@@ -12,11 +12,15 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(
     name = "follows",
     uniqueConstraints = {@UniqueConstraint(columnNames = {"follower_id", "following_id"})})
+@Getter
+@Setter
 public class Follow {
 
   @Id
@@ -31,39 +35,12 @@ public class Follow {
   @JoinColumn(name = "following_id", nullable = false)
   private User following;
 
+  @Setter(lombok.AccessLevel.NONE)
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
 
   @PrePersist
   protected void onCreate() {
     createdAt = Instant.now();
-  }
-
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public User getFollower() {
-    return follower;
-  }
-
-  public void setFollower(User follower) {
-    this.follower = follower;
-  }
-
-  public User getFollowing() {
-    return following;
-  }
-
-  public void setFollowing(User following) {
-    this.following = following;
-  }
-
-  public Instant getCreatedAt() {
-    return createdAt;
   }
 }

@@ -12,11 +12,15 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(
     name = "likes",
     uniqueConstraints = {@UniqueConstraint(columnNames = {"post_id", "user_id"})})
+@Getter
+@Setter
 public class Like {
 
   @Id
@@ -31,39 +35,12 @@ public class Like {
   @JoinColumn(name = "user_id", nullable = false)
   private User user;
 
+  @Setter(lombok.AccessLevel.NONE)
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
 
   @PrePersist
   protected void onCreate() {
     createdAt = Instant.now();
-  }
-
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public Post getPost() {
-    return post;
-  }
-
-  public void setPost(Post post) {
-    this.post = post;
-  }
-
-  public User getUser() {
-    return user;
-  }
-
-  public void setUser(User user) {
-    this.user = user;
-  }
-
-  public Instant getCreatedAt() {
-    return createdAt;
   }
 }

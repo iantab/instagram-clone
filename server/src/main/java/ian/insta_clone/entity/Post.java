@@ -12,9 +12,13 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "posts")
+@Getter
+@Setter
 public class Post {
 
   @Id
@@ -37,9 +41,11 @@ public class Post {
   @Column(name = "comment_count", nullable = false)
   private int commentCount = 0;
 
+  @Setter(lombok.AccessLevel.NONE)
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
 
+  @Setter(lombok.AccessLevel.NONE)
   @Column(name = "updated_at", nullable = false)
   private Instant updatedAt;
 
@@ -52,61 +58,5 @@ public class Post {
   @PreUpdate
   protected void onUpdate() {
     updatedAt = Instant.now();
-  }
-
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public User getUser() {
-    return user;
-  }
-
-  public void setUser(User user) {
-    this.user = user;
-  }
-
-  public String getImageUrl() {
-    return imageUrl;
-  }
-
-  public void setImageUrl(String imageUrl) {
-    this.imageUrl = imageUrl;
-  }
-
-  public String getCaption() {
-    return caption;
-  }
-
-  public void setCaption(String caption) {
-    this.caption = caption;
-  }
-
-  public int getLikeCount() {
-    return likeCount;
-  }
-
-  public void setLikeCount(int likeCount) {
-    this.likeCount = likeCount;
-  }
-
-  public int getCommentCount() {
-    return commentCount;
-  }
-
-  public void setCommentCount(int commentCount) {
-    this.commentCount = commentCount;
-  }
-
-  public Instant getCreatedAt() {
-    return createdAt;
-  }
-
-  public Instant getUpdatedAt() {
-    return updatedAt;
   }
 }
