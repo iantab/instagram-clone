@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/users/{userId}/follow")
+@RequestMapping("/api/v1/users/{userId}/follow")
 public class FollowController {
 
   private final FollowService followService;

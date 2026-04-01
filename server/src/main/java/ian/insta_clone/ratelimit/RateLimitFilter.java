@@ -49,17 +49,17 @@ public class RateLimitFilter extends OncePerRequestFilter {
   }
 
   private Bucket resolveBucket(String method, String path, HttpServletRequest request) {
-    if ("POST".equals(method) && path.startsWith("/api/auth/")) {
+    if ("POST".equals(method) && path.startsWith("/api/v1/auth/")) {
       String key = "auth:" + resolveIp(request);
       return authBuckets.computeIfAbsent(key, k -> createBucket(5, Duration.ofMinutes(15)));
     }
 
-    if (("POST".equals(method) || "DELETE".equals(method)) && path.startsWith("/api/")) {
+    if (("POST".equals(method) || "DELETE".equals(method)) && path.startsWith("/api/v1/")) {
       String key = "write:" + resolveUserIdOrIp(request);
       return writeBuckets.computeIfAbsent(key, k -> createBucket(30, Duration.ofMinutes(1)));
     }
 
-    if ("GET".equals(method) && path.startsWith("/api/")) {
+    if ("GET".equals(method) && path.startsWith("/api/v1/")) {
       String key = "read:" + resolveIp(request);
       return readBuckets.computeIfAbsent(key, k -> createBucket(60, Duration.ofMinutes(1)));
     }

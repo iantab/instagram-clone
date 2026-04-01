@@ -1,6 +1,7 @@
 package ian.insta_clone.dto.request;
 
+import ian.insta_clone.validation.NoHtml;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public record CreateCommentRequest(@NotBlank @Size(max = 2200) String text) {}
+public record CreateCommentRequest(@NotBlank @Size(max = 2200) @NoHtml String text) {}

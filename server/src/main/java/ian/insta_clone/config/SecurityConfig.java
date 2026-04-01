@@ -21,10 +21,15 @@ public class SecurityConfig {
 
   private final JwtAuthenticationFilter jwtFilter;
   private final RateLimitFilter rateLimitFilter;
+  private final RequestLoggingFilter requestLoggingFilter;
 
-  public SecurityConfig(JwtAuthenticationFilter jwtFilter, RateLimitFilter rateLimitFilter) {
+  public SecurityConfig(
+      JwtAuthenticationFilter jwtFilter,
+      RateLimitFilter rateLimitFilter,
+      RequestLoggingFilter requestLoggingFilter) {
     this.jwtFilter = jwtFilter;
     this.rateLimitFilter = rateLimitFilter;
+    this.requestLoggingFilter = requestLoggingFilter;
   }
 
   @Bean
@@ -34,18 +39,19 @@ public class SecurityConfig {
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
             auth ->
-                auth.requestMatchers("/error")
+                auth.requestMatchers("/error", "/health")
                     .permitAll()
-                    .requestMatchers(HttpMethod.POST, "/api/auth/**")
+                    .requestMatchers(HttpMethod.POST, "/api/v1/auth/**")
                     .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/feed")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/feed")
                     .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/users/**")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/users/**")
                     .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/posts/**")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/posts/**")
                     .permitAll()
                     .anyRequest()
                     .authenticated())
+        .addFilterBefore(requestLoggingFilter, UsernamePasswordAuthenticationFilter.class)
         .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
         .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class);
     return http.build();
