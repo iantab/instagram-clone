@@ -1,6 +1,5 @@
 package ian.insta_clone.ratelimit;
 
-import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -68,7 +67,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
   }
 
   private Bucket createBucket(int tokens, Duration period) {
-    return Bucket.builder().addLimit(Bandwidth.simple(tokens, period)).build();
+    return Bucket.builder()
+        .addLimit(limit -> limit.capacity(tokens).refillGreedy(tokens, period))
+        .build();
   }
 
   private String resolveIp(HttpServletRequest request) {
