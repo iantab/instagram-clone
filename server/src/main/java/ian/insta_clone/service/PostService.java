@@ -20,12 +20,17 @@ public class PostService {
   private final PostRepository postRepository;
   private final UserRepository userRepository;
   private final LikeRepository likeRepository;
+  private final StorageService storageService;
 
   public PostService(
-      PostRepository postRepository, UserRepository userRepository, LikeRepository likeRepository) {
+      PostRepository postRepository,
+      UserRepository userRepository,
+      LikeRepository likeRepository,
+      StorageService storageService) {
     this.postRepository = postRepository;
     this.userRepository = userRepository;
     this.likeRepository = likeRepository;
+    this.storageService = storageService;
   }
 
   @Transactional
@@ -37,7 +42,7 @@ public class PostService {
 
     Post post = new Post();
     post.setUser(user);
-    post.setImageUrl(request.imageUrl());
+    post.setImageUrl(storageService.getPublicUrl(request.imageKey()));
     post.setCaption(request.caption());
     post = postRepository.save(post);
 

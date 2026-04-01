@@ -18,3 +18,11 @@ spring:
 jwt:
   secret: local-dev-secret-key-that-is-at-least-256-bits-long-for-hmac-sha256
   expiration-ms: 86400000
+
+r2:
+  endpoint: http://localhost:4566
+  access-key: test
+  secret-key: test
+  bucket: insta-clone-images
+  public-url: http://localhost:4566/insta-clone-images
+  presigned-url-expiration: 600
