@@ -22,6 +22,12 @@ class InstaCloneApplicationTests {
     registry.add(
         "jwt.secret", () -> "test-secret-key-that-is-at-least-256-bits-long-for-hmac-sha256");
     registry.add("jwt.expiration-ms", () -> "86400000");
+    registry.add("r2.endpoint", () -> "http://localhost:4566");
+    registry.add("r2.access-key", () -> "test");
+    registry.add("r2.secret-key", () -> "test");
+    registry.add("r2.bucket", () -> "test-bucket");
+    registry.add("r2.public-url", () -> "http://localhost:4566/test-bucket");
+    registry.add("r2.presigned-url-expiration", () -> "600");
   }
 
   @Test
