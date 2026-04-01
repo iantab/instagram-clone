@@ -37,6 +37,8 @@ node_modules/
 dist/
 .next/
 .nuxt/
+*.local
+.tsbuildinfo
 
 # Docker
 docker-compose.override.yaml

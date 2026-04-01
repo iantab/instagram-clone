@@ -30,6 +30,7 @@ dependencies {
 	runtimeOnly("org.flywaydb:flyway-database-postgresql")
 
 	implementation("com.nimbusds:nimbus-jose-jwt:10.8")
+	implementation("com.bucket4j:bucket4j-core:8.10.1")
 
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
