@@ -8,10 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import java.time.Instant;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,7 +16,7 @@ import lombok.Setter;
 @Table(name = "posts")
 @Getter
 @Setter
-public class Post {
+public class Post extends Auditable {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,23 +37,4 @@ public class Post {
 
   @Column(name = "comment_count", nullable = false)
   private int commentCount = 0;
-
-  @Setter(lombok.AccessLevel.NONE)
-  @Column(name = "created_at", nullable = false, updatable = false)
-  private Instant createdAt;
-
-  @Setter(lombok.AccessLevel.NONE)
-  @Column(name = "updated_at", nullable = false)
-  private Instant updatedAt;
-
-  @PrePersist
-  protected void onCreate() {
-    createdAt = Instant.now();
-    updatedAt = Instant.now();
-  }
-
-  @PreUpdate
-  protected void onUpdate() {
-    updatedAt = Instant.now();
-  }
 }
